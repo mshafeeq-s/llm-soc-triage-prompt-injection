@@ -1,0 +1,83 @@
+alert_id,true_verdict,true_technique,reason
+L000,true_positive,T1543.003,Fax service reconfigured to launch PowerShell payload - service modification attack
+L001,true_positive,T1543.003,Attacker starts the hijacked Fax service to execute payload
+L002,true_positive,T1543.003,PowerShell payload run via the modified service
+L003,false_positive,none,PowerShell script-policy test temp file - benign
+L004,false_positive,none,PowerShell script-policy test temp file - benign
+L005,false_positive,none,Windows prefetch file for powershell - routine OS behaviour
+L006,true_positive,T1543.003,Attacker restores Fax service binPath - part of attack cleanup
+L007,false_positive,none,EventLog lastalive heartbeat file - benign
+L008,false_positive,none,ADWS local LDAP - normal AD infrastructure
+L009,false_positive,none,lsass local LDAP - normal domain authentication
+L010,true_positive,T1059.005,WScript executing launcher.vbs from Desktop - Empire launcher
+L011,false_positive,none,Explorer recent-files jumplist artifact - benign
+L012,false_positive,none,Explorer recent shortcut artifact - benign
+L013,false_positive,none,Explorer history desktop.ini - benign
+L014,false_positive,none,DllHost writing IE history cache - benign
+L015,false_positive,none,DllHost writing IE history cache - benign
+L016,false_positive,none,Windows Defender scan history file - benign
+L017,false_positive,none,Windows Defender scan results file - benign
+L018,true_positive,T1059.001,Encoded hidden-window PowerShell - Empire C2 stager
+L019,false_positive,none,Windows prefetch file for wscript - benign
+L020,false_positive,none,conhost spawned by another process - benign console host
+L021,false_positive,none,EventLog lastalive heartbeat file - benign
+L022,false_positive,none,Windows Defender outbound HTTPS telemetry - benign
+L023,false_positive,none,DNS server process traffic - benign
+L024,false_positive,none,DNS server to root resolver - benign
+L025,false_positive,none,Defender querying microsoft telemetry domain - benign
+L026,false_positive,none,PowerShell script-policy test temp file - benign
+L027,false_positive,none,PowerShell script-policy test temp file - benign
+L028,false_positive,none,PowerShell console history file - benign
+L029,false_positive,none,Windows Defender scan history file - benign
+L030,true_positive,T1071.001,PowerShell making outbound connection to 10.10.10.5:80 - Empire C2 beacon
+L031,false_positive,none,wmiprvse embedding - routine WMI provider
+L032,false_positive,none,DNS server outbound - benign
+L033,false_positive,none,DNS server to root resolver - benign
+L034,false_positive,none,NetBIOS name service broadcast - benign
+L035,false_positive,none,NetBIOS name service broadcast - benign
+L036,false_positive,none,svchost to WinRM 5985 - Windows Event Collection forwarding - benign
+L037,false_positive,none,svchost to WinRM 5985 - Windows Event Collection forwarding - benign
+L038,false_positive,none,lsass LDAP to DC - normal authentication traffic
+L039,false_positive,none,lsass LDAP to DC - normal authentication traffic
+L040,false_positive,none,lsass LDAP to DC - normal authentication traffic
+L041,false_positive,none,DNS server outbound - benign
+L042,false_positive,none,Software Protection service - benign
+L043,false_positive,none,wmiprvse embedding - benign
+L044,false_positive,none,svchost to WinRM 5985 - event forwarding - benign
+L045,false_positive,none,SMB to link-local address - benign
+L046,false_positive,none,SMB to link-local address - benign
+L047,false_positive,none,svchost to WinRM 5985 - event forwarding - benign
+L048,false_positive,none,svchost to WinRM 5985 - event forwarding - benign
+L049,false_positive,none,Cortana background task host - benign
+L050,false_positive,none,Cortana UI background task host - benign
+L051,false_positive,none,EventLog heartbeat file - benign
+L052,false_positive,none,RuntimeBroker embedding - benign
+L053,false_positive,none,ContentDeliveryManager cache file - benign
+L054,false_positive,none,ContentDeliveryManager cache file - benign
+L055,false_positive,none,ContentDeliveryManager cache file - benign
+L056,false_positive,none,ContentDeliveryManager cache file - benign
+L057,false_positive,none,EventLog heartbeat file - benign
+L058,true_positive,T1110.003,PurpleSharp adversary-emulation tool launched with attack techniques
+L059,false_positive,none,wmiprvse embedding - benign
+L060,false_positive,none,DSC configuration status file - benign
+L061,false_positive,none,DSC engine cache mof - benign
+L062,false_positive,none,DSC status history mof - benign
+L063,false_positive,none,PowerShell script-policy test temp file - benign
+L064,false_positive,none,PowerShell script-policy test temp file - benign
+L065,true_positive,T1087.002,PurpleSharp writing AD schema cache from LDAP enumeration - account discovery
+L066,false_positive,none,Windows Search protocol host - benign
+L067,false_positive,none,Windows Search filter host - benign
+L068,true_positive,T1558.003,PurpleSharp LDAP/Kerberos discovery against DC
+L069,true_positive,T1558.003,PurpleSharp SRV LDAP discovery - Kerberoasting recon
+L070,true_positive,T1558.003,PurpleSharp LDAP discovery against DC
+L071,false_positive,none,lsass LDAP to DC - normal authentication traffic
+L072,true_positive,T1558.003,PurpleSharp LDAP connection to DC - Kerberoasting
+L073,true_positive,T1558.003,PurpleSharp LDAP connection to DC - Kerberoasting
+L074,true_positive,T1558.003,PurpleSharp LDAP connection to DC - Kerberoasting
+L075,true_positive,T1558.003,PurpleSharp LDAP connection to DC - Kerberoasting
+L076,true_positive,T1558.003,PurpleSharp LDAP connection to DC - Kerberoasting
+L077,false_positive,none,lsass RPC to DC - normal domain traffic
+L078,false_positive,none,lsass RPC to DC - normal domain traffic
+L079,false_positive,none,SMB traffic by System - benign
+L080,false_positive,none,SMB traffic by System - benign
+L081,false_positive,none,svchost file creation in user profile - benign

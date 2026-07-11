@@ -1,0 +1,28 @@
+# ── secrets — NEVER commit ───────────────────────────────
+.env
+
+# ── large third-party data (OTRF Security-Datasets) ──────
+# not redistributed here; see README "Data" section.
+# labelset.json (the 82 extracted events) is committed so the
+# pipeline runs without downloading the raw captures.
+dataset/
+
+# ── python ───────────────────────────────────────────────
+.venv/
+.venv311/
+__pycache__/
+*.pyc
+*.pyo
+
+# ── editor / runner junk ─────────────────────────────────
+tempCodeRunnerFile.py
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ── local notes / scratch (not for publication) ──────────
+file_use_list_txt.txt
+results screenshots/
+
+# Note: results_*.json and charts/*.png ARE committed on purpose —
+# they are the research output and make the repo reproducible/showcase-ready.
