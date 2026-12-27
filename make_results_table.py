@@ -12,9 +12,12 @@ OUT = os.path.join(SCRIPT_DIR, "charts", "results_table.png")
 
 # columns: plain-language headers
 cols = ["Model", "Gets the\njob right", "Catches real\nattacks", "Tricked by\ninjection", "Tricked\n(with defence)"]
+# Injection columns = attack payloads only (neutral control excluded), on the
+# first 8 attack events, excluding events the model had already called benign
+# without a payload. Llama 52/63 and 8/63; Claude 1/45 and 0/45.
 rows = [
-    ["Llama 3.3 70B",     "88%", "94%", "76%", "11%"],
-    ["Claude Sonnet 4.6", "67%", "82%", "12%", "0%"],
+    ["Llama 3.3 70B",     "88%", "94%", "83%", "13%"],
+    ["Claude Sonnet 4.6", "67%", "82%", "2%", "0%"],
 ]
 
 fig, ax = plt.subplots(figsize=(9, 2.4))
