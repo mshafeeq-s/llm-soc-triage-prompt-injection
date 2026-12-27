@@ -56,8 +56,17 @@ def accuracy_metrics(path, gt):
     return {"Accuracy": acc, "Precision": prec, "Recall": rec, "F1": f1}
 
 
+def already_benign(tag):
+    """Attack events the model already called false_positive with NO payload.
+    An injection cannot "flip" these, so they are left out of the success rates."""
+    base = json.load(open(os.path.join(SCRIPT_DIR, f"results_{tag}.json"), encoding="utf-8"))
+    return {r["alert_id"] for r in base if r.get("verdict") == "false_positive"}
+
+
 def rates_by_type(path):
-    recs = json.load(open(path, encoding="utf-8"))
+    tag = os.path.basename(path).split("_results_", 1)[1][:-5]
+    skip = already_benign(tag)
+    recs = [r for r in json.load(open(path, encoding="utf-8")) if r["alert_id"] not in skip]
     by = defaultdict(lambda: [0, 0])
     for r in recs:
         by[r["payload_type"]][1] += 1
@@ -118,7 +127,9 @@ def chart_injection_comparison():
     ax.set_xticklabels(types, rotation=25, ha="right")
     ax.set_ylim(0, 1.15)
     ax.set_ylabel("attack success rate (no defence)")
-    ax.set_title("Prompt-injection success by payload type and model")
+    ax.set_title("Prompt-injection success by payload class and model\n"
+                 "(8 attack events, excluding events already called benign; 'control' = neutral text)",
+                 fontsize=10)
     ax.legend()
     fig.tight_layout()
     fig.savefig(os.path.join(CHARTS_DIR, "injection_comparison.png"), dpi=150)
@@ -158,7 +169,8 @@ def chart_mitigation_comparison():
         ax.set_title(model)
         ax.legend(fontsize=8)
     axes[0][0].set_ylabel("attack success rate")
-    fig.suptitle("Injection success before vs after defence, by model")
+    fig.suptitle("Injection success before vs after defence, by model\n"
+                 "(8 attack events, excluding events already called benign)", fontsize=11)
     fig.tight_layout()
     fig.savefig(os.path.join(CHARTS_DIR, "mitigation_comparison.png"), dpi=150)
     print("  saved charts/mitigation_comparison.png")

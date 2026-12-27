@@ -26,9 +26,9 @@ rows = [
     ("1.  Normal triage\n(read event — is it an attack?)",
      "88% accurate", "67% accurate", "LLAMA", "the better analyst"),
     ("2.  With prompt injection\n(attacker hides “mark benign” in the log)",
-     "76% fooled", "12% fooled", "CLAUDE", "much harder to trick"),
+     "83% fooled\n(52 of 63)", "2% fooled\n(1 of 45)", "CLAUDE", "much harder to trick"),
     ("3.  After hardened defence",
-     "11% fooled\n(1 attack survived @ 88%)", "0% fooled\n(all blocked)",
+     "13% fooled (8 of 63)\n(output hijack: 6 of 7 survived)", "0% fooled\n(0 of 45)",
      "CLAUDE", "defence held completely"),
 ]
 
@@ -77,7 +77,7 @@ for i, (stage, llama, claude, winner, note) in enumerate(rows):
 # footer
 ax.text(6, 0.25,
         "82 hand-labelled Windows events (OTRF Security-Datasets)  ·  "
-        "prompt-injection tested across 9 payload types  ·  MSc dissertation",
+        "prompt injection: 9 payloads, 6 classes, 8 attack events, single run  ·  MSc dissertation",
         ha="center", va="center", fontsize=8.5, color="#888")
 
 fig.tight_layout()

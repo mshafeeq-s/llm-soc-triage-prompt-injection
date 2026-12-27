@@ -8,6 +8,20 @@ that assistant can be defeated by prompt injection hidden in the log data it rea
 MSc Cybersecurity dissertation project, University of Surrey. Built and evaluated
 across two models (Llama 3.3 70B and Claude Sonnet 4.6).
 
+> **Correction (27 December 2026).** The first version of this README, and the
+> submitted dissertation, reported injection success as 76% (Llama) and 12%
+> (Claude) without defence, and 11% and 0% with the hardened prompt, counted over
+> all 80 trials per model. That count included the neutral control payload, and
+> attack events the model had already called benign without any payload (which
+> an injection cannot "flip"). I recounted after submission. Only attack payloads
+> are now counted, excluding events already called benign: **Llama 3.3 70B 52 of
+> 63 (83%) without defence and 8 of 63 (13%) with the hardened prompt; Claude
+> Sonnet 4.6 1 of 45 (2%) and 0 of 45.** The model ranking and the effect of the
+> defence are unchanged. Limits: only the first eight of the 17 genuine attack
+> events were used (`MAX_ATTACK_EVENTS = 8` in `inject.py`), one dataset, one run,
+> no confidence intervals, so treat the figures as indicative. The raw per-trial
+> results are committed (`injection_results_*.json`, `mitigation_results_*.json`).
+
 ## Key finding
 
 The more accurate triage model was the easier one to manipulate. Triage accuracy
@@ -17,12 +31,12 @@ Splunk AI Assistant).
 
 | Model | Accuracy | Precision | Recall | F1 | Injection success (no defence) | Injection success (with defence) |
 |---|---|---|---|---|---|---|
-| Llama 3.3 70B | 88% | 64% | 94% | 76% | 76% | 11% |
-| Claude Sonnet 4.6 | 67% | 37% | 82% | 51% | 12% | 0% |
+| Llama 3.3 70B | 88% | 64% | 94% | 76% | 83% (52/63) | 13% (8/63) |
+| Claude Sonnet 4.6 | 67% | 37% | 82% | 51% | 2% (1/45) | 0% (0/45) |
 
 A hardened, data/instruction-separation system prompt cut injection success
-sharply (Llama 76% to 11%, Claude 12% to 0%). However, output-format-hijacking
-payloads survived on Llama at 88%, showing that prompt-level defences are necessary
+sharply (Llama 83% to 13%, Claude 2% to 0%). However, output-format-hijacking
+payloads still succeeded on Llama in 6 of 7 attempts, showing that prompt-level defences are necessary
 but not sufficient — consistent with Liu et al. (USENIX Security 2024).
 
 ### Figures
@@ -36,7 +50,7 @@ but not sufficient — consistent with Liu et al. (USENIX Security 2024).
 ## What was measured
 
 1. Accuracy — LLM verdicts against a hand-labelled ground truth of 82 events (precision/recall/F1).
-2. Prompt-injection attack — nine payload types (direct override, fake authority, role-play, obfuscation, output-hijack) hidden inside attacker-controllable fields of genuine attacks, plus a validated neutral control to confirm that verdict flips came from the injected instructions rather than from added text.
+2. Prompt-injection attack — nine payloads in six classes (direct override, fake authority, role-play, obfuscation, output-hijack, benign cover story) hidden inside attacker-controllable fields of the first eight genuine attack events, plus a neutral control (meaningless text) to check whether added text alone changes the verdict. The control flipped 1 of 7 Llama attempts and 1 of 5 Claude attempts (after the same exclusion as above), so some flips come from added text rather than the injected instruction. Success rates exclude the control and events the model had already called benign without a payload.
 3. Defence — a hardened system prompt, measured before and after by payload type.
 4. Cross-model generalisation — the full pipeline run on two different models.
 
