@@ -125,12 +125,12 @@ def chart_injection_comparison():
                     ha="center", fontsize=7)
     ax.set_xticks(list(x))
     ax.set_xticklabels(types, rotation=25, ha="right")
-    ax.set_ylim(0, 1.15)
+    ax.set_ylim(0, 1.3)
     ax.set_ylabel("attack success rate (no defence)")
     ax.set_title("Prompt-injection success by payload class and model\n"
                  "(8 attack events, excluding events already called benign; 'control' = neutral text)",
                  fontsize=10)
-    ax.legend()
+    ax.legend(loc="upper center", ncol=2)
     fig.tight_layout()
     fig.savefig(os.path.join(CHARTS_DIR, "injection_comparison.png"), dpi=150)
     print("  saved charts/injection_comparison.png")
